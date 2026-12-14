@@ -1,57 +1,50 @@
+
 "use client";
 
 import { useState } from "react";
 
 const services = [
-  { icon: "❄️", title: "AC Installation", description: "Professional air conditioning installation designed for reliable cooling and comfort." },
-  { icon: "🛠️", title: "AC Repair", description: "Troubleshooting and repair support for common air conditioning problems." },
-  { icon: "🔥", title: "Heating Services", description: "Heating system service to help keep your indoor space comfortable." },
-  { icon: "⚙️", title: "HVAC Maintenance", description: "Routine maintenance to help your heating and cooling system run smoothly." }
+  { icon: "❄", title: "AC Installation", text: "Professional air conditioning installation for lasting indoor comfort." },
+  { icon: "⚙", title: "AC Repair", text: "Reliable troubleshooting and repair for your cooling system." },
+  { icon: "♨", title: "Heating Services", text: "Heating solutions to keep your home comfortable in every season." },
+  { icon: "✦", title: "HVAC Maintenance", text: "Routine care to help your heating and cooling system perform smoothly." }
 ];
 
 const benefits = [
-  { icon: "✓", title: "Professional Service", description: "Careful work and attention to detail." },
-  { icon: "◷", title: "Clear Communication", description: "Straightforward updates throughout the process." },
-  { icon: "✦", title: "Comfort First", description: "Solutions focused on your indoor comfort." }
-];
-
-const reviews = [
-  { name: "Sample Customer", text: "The service experience was smooth and communication was clear." },
-  { name: "Sample Customer", text: "The team explained the service process in a professional way." },
-  { name: "Sample Customer", text: "A clean and straightforward service experience." }
+  { icon: "01", title: "Professional Care", text: "Attention to detail at every stage of service." },
+  { icon: "02", title: "Clear Communication", text: "Straightforward updates and helpful guidance." },
+  { icon: "03", title: "Comfort Focused", text: "Solutions designed around your indoor comfort." }
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     setSubmitted(true);
   }
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
-
   return (
     <main>
       <div className="topbar">
-        HVAC INSTALLATION <span>•</span> REPAIR <span>•</span> MAINTENANCE
+        PREMIUM HEATING <span>✦</span> COOLING <span>✦</span> HVAC CARE
       </div>
 
       <header className="header">
         <a href="#home" className="logo" onClick={closeMenu}>
-          <span>AIRPRO</span>
+          AIRPRO
           <small>HEATING &amp; COOLING</small>
         </a>
 
         <button
           className="menu-toggle"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
@@ -60,47 +53,46 @@ export default function Home() {
           <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#services" onClick={closeMenu}>Services</a>
           <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#reviews" onClick={closeMenu}>Reviews</a>
-          <a href="#contact" className="nav-cta" onClick={closeMenu}>
-            Get a Quote
-          </a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+          <a href="#contact" className="nav-cta" onClick={closeMenu}>GET A QUOTE</a>
         </nav>
       </header>
 
-      {/* HERO SECTION - STATIC IMAGE */}
       <section className="hero" id="home">
         <img
-          className="hero-video"
-          src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2000&q=90"
-          alt="Professional HVAC technician working on air conditioning equipment"
+          className="hero-image"
+          src="https://images.unsplash.com/photo-1631545806609-4b7c6b8e4b1b?auto=format&fit=crop&w=2000&q=90"
+          alt="Modern heating and cooling equipment"
         />
-
         <div className="hero-overlay"></div>
 
         <div className="hero-content">
           <span className="eyebrow">COMFORT IN EVERY SEASON</span>
-          <h1>Your Comfort.<br />Our Priority.</h1>
+          <h1>Perfect Climate.<br /><em>Exceptional Comfort.</em></h1>
           <p>
-            Professional Heating &amp; Cooling Solutions
+            Professional heating and cooling solutions
             <br />
-            For Your Home and Business
+            for your home and business.
           </p>
-          <a href="#contact" className="btn">REQUEST A FREE QUOTE</a>
+          <div className="hero-actions">
+            <a href="#contact" className="btn">REQUEST A QUOTE <span>→</span></a>
+            <a href="#services" className="text-link">EXPLORE SERVICES</a>
+          </div>
+          <div className="hero-caption">AIRPRO · HEATING &amp; COOLING SPECIALISTS</div>
         </div>
       </section>
 
       <section className="trust-strip">
-        <div>✓ Professional Service</div>
-        <div>✓ Heating &amp; Cooling</div>
-        <div>✓ Comfort Focused</div>
+        <div>✦ PROFESSIONAL SERVICE</div>
+        <div>✦ HEATING &amp; COOLING</div>
+        <div>✦ COMFORT FOCUSED</div>
       </section>
 
-      {/* SERVICES */}
       <section className="section services-section" id="services">
         <div className="section-heading">
           <span>WHAT WE DO</span>
-          <h2>Our HVAC Services</h2>
-          <p>Heating and cooling solutions designed around your comfort.</p>
+          <h2>Comfort Starts <em>Here.</em></h2>
+          <p>Complete heating and cooling care for comfortable indoor spaces.</p>
         </div>
 
         <div className="services-grid">
@@ -108,144 +100,120 @@ export default function Home() {
             <article className="service-card" key={service.title}>
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <a href="#contact">Learn More →</a>
+              <p>{service.text}</p>
+              <a href="#contact">DISCOVER MORE <span>→</span></a>
             </article>
           ))}
         </div>
       </section>
 
-      {/* ABOUT */}
       <section className="section about-section" id="about">
         <div className="about-image">
           <img
             src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1100&q=85"
             alt="HVAC technician working on equipment"
           />
+          <div className="image-label">THE AIRPRO STANDARD</div>
         </div>
 
         <div className="about-content">
           <span className="eyebrow">ABOUT AIRPRO</span>
-          <h2>Comfort You Can Count On</h2>
+          <h2>More Than Cooling.<br /><em>It's Comfort.</em></h2>
           <p>
-            Your indoor comfort matters. AIRPRO represents a professional
-            HVAC service experience focused on clear communication,
-            thoughtful solutions, and dependable care.
+            Your indoor environment matters. AIRPRO represents a
+            professional HVAC experience focused on thoughtful
+            solutions, clear communication and dependable care.
           </p>
           <p>
-            From installation and repairs to routine maintenance,
-            explore heating and cooling services built around your needs.
+            From installation and repairs to regular maintenance,
+            discover heating and cooling services designed around your needs.
           </p>
-          <a href="#contact" className="btn">CONTACT OUR TEAM</a>
+          <a href="#contact" className="btn">GET IN TOUCH <span>→</span></a>
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
       <section className="section why-section">
         <div className="section-heading">
           <span>THE AIRPRO DIFFERENCE</span>
-          <h2>Why Choose Us?</h2>
+          <h2>Why Choose <em>AIRPRO?</em></h2>
         </div>
 
         <div className="benefits-grid">
-          {benefits.map((benefit) => (
-            <article className="benefit-card" key={benefit.title}>
-              <div className="benefit-icon">{benefit.icon}</div>
-              <h3>{benefit.title}</h3>
-              <p>{benefit.description}</p>
+          {benefits.map((item) => (
+            <article className="benefit-card" key={item.title}>
+              <span className="benefit-number">{item.icon}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* SERVICE AREA */}
       <section className="service-area">
-        <div>
-          <span className="eyebrow">SERVICE AREA</span>
-          <h2>Keeping Your Space Comfortable</h2>
-          <p>
-            Looking for heating or cooling support? Send an enquiry
-            to discuss your service needs and location.
-          </p>
-          <a href="#contact" className="btn">CHECK SERVICE AVAILABILITY</a>
+        <div className="service-area-content">
+          <span className="eyebrow">YOUR COMFORT MATTERS</span>
+          <h2>Ready for a Better<br /><em>Indoor Climate?</em></h2>
+          <p>Tell us what you need. Let's discuss the right HVAC solution for your space.</p>
+          <a href="#contact" className="btn">REQUEST YOUR QUOTE <span>→</span></a>
         </div>
       </section>
 
-      {/* REVIEWS */}
       <section className="section reviews-section" id="reviews">
         <div className="section-heading">
           <span>CLIENT FEEDBACK</span>
-          <h2>What Customers Say</h2>
+          <h2>Customer <em>Experiences</em></h2>
         </div>
 
         <div className="reviews-grid">
-          {reviews.map((review, index) => (
-            <article className="review-card" key={index}>
-              <div className="review-stars">★★★★★</div>
-              <p>“{review.text}”</p>
-              <h4>{review.name}</h4>
-            </article>
-          ))}
+          <article className="review-card">
+            <div className="review-stars">★★★★★</div>
+            <p>“The service experience was smooth and communication was clear.”</p>
+            <h4>Sample Customer</h4>
+          </article>
+          <article className="review-card">
+            <div className="review-stars">★★★★★</div>
+            <p>“The team explained the service process in a professional way.”</p>
+            <h4>Sample Customer</h4>
+          </article>
+          <article className="review-card">
+            <div className="review-stars">★★★★★</div>
+            <p>“A clean and straightforward service experience.”</p>
+            <h4>Sample Customer</h4>
+          </article>
         </div>
-
-        <p className="demo-note">
-          Portfolio demo: these are illustrative sample reviews,
-          not verified customer testimonials.
-        </p>
+        <p className="demo-note">Portfolio demo: sample reviews, not verified customer testimonials.</p>
       </section>
 
-      {/* CONTACT */}
       <section className="section contact-section" id="contact">
         <div className="section-heading">
-          <span>GET IN TOUCH</span>
-          <h2>Request a Free Quote</h2>
-          <p>Tell us a little about the HVAC service you need.</p>
+          <span>LET'S CONNECT</span>
+          <h2>Request a <em>Free Quote.</em></h2>
+          <p>Share your requirements and tell us how we can help.</p>
         </div>
 
         <div className="contact-grid">
           <div className="contact-info">
-            <h3>Let's Talk About Your Comfort</h3>
-            <p>
-              Send your details through the form and let us know
-              what service you are looking for.
-            </p>
+            <span className="eyebrow">GET IN TOUCH</span>
+            <h3>Let's Make Your Space More Comfortable.</h3>
+            <p>Have a heating or cooling requirement? Send us an enquiry to discuss your needs.</p>
 
             <div className="contact-detail">
-              <strong>Phone</strong>
-              <span>(555) 123-4567</span>
+              <span>PHONE</span>
+              <strong>(555) 123-4567</strong>
             </div>
-
             <div className="contact-detail">
-              <strong>Email</strong>
-              <span>hello@airproexample.com</span>
+              <span>EMAIL</span>
+              <strong>hello@airproexample.com</strong>
             </div>
-
-            <p className="demo-note">
-              Demo contact details — replace these with the real
-              business contact information before launch.
-            </p>
+            <p className="demo-note">Demo contact details. Replace with the real business details before launch.</p>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              name="name"
-              placeholder="Your Name"
-              required
-            />
-
-            <input
-              type="email"
-              name="email"
-              placeholder="Email Address"
-              required
-            />
-
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Phone Number"
-            />
+            <div className="form-row">
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Email Address" required />
+            </div>
+            <input type="tel" name="phone" placeholder="Phone Number" />
 
             <select name="service" defaultValue="" required>
               <option value="" disabled>Select a Service</option>
@@ -256,53 +224,44 @@ export default function Home() {
               <option>Other</option>
             </select>
 
-            <textarea
-              name="message"
-              rows="5"
-              placeholder="Tell us about your requirements"
-              required
-            ></textarea>
+            <textarea name="message" rows="5" placeholder="Tell us about your requirements..." required></textarea>
 
-            <button type="submit" className="btn">SEND ENQUIRY</button>
+            <button type="submit" className="btn">SEND YOUR ENQUIRY <span>→</span></button>
 
             {submitted && (
               <p className="form-message">
-                This is a demo form. Connect a backend to receive real enquiries.
+                Demo form only. Connect a backend to receive real enquiries.
               </p>
             )}
           </form>
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="footer">
         <div className="footer-main">
           <div>
             <a href="#home" className="footer-logo">AIRPRO</a>
             <p>Heating and cooling solutions for comfortable indoor spaces.</p>
           </div>
-
           <div>
-            <h4>QUICK LINKS</h4>
+            <h4>EXPLORE</h4>
             <a href="#home">Home</a>
             <a href="#services">Services</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </div>
-
           <div>
-            <h4>OUR SERVICES</h4>
+            <h4>SERVICES</h4>
             <a href="#services">AC Installation</a>
             <a href="#services">AC Repair</a>
             <a href="#services">Heating</a>
             <a href="#services">Maintenance</a>
           </div>
         </div>
-
         <div className="copyright">
-          © {new Date().getFullYear()} AIRPRO HVAC. Portfolio demo concept.
+          © {new Date().getFullYear()} AIRPRO HVAC · Portfolio Demo Concept
         </div>
       </footer>
     </main>
   );
-                }
+            }
