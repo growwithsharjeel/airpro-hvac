@@ -67,23 +67,13 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION - STATIC IMAGE */}
       <section className="hero" id="home">
-        <video
+        <img
           className="hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="https://images.unsplash.com/photo-1631545806609-4b7c6b8e4b1b?auto=format&fit=crop&w=1600&q=85"
-        >
-          <source
-            src="/lv_0_20261215013256.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support video.
-        </video>
+          src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2000&q=90"
+          alt="Professional HVAC technician working on air conditioning equipment"
+        />
 
         <div className="hero-overlay"></div>
 
@@ -99,7 +89,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUST STRIP */}
       <section className="trust-strip">
         <div>✓ Professional Service</div>
         <div>✓ Heating &amp; Cooling</div>
@@ -316,4 +305,4 @@ export default function Home() {
       </footer>
     </main>
   );
-              }
+                }
