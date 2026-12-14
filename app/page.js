@@ -1,66 +1,24 @@
-
 "use client";
 
 import { useState } from "react";
 
 const services = [
-  {
-    icon: "❄️",
-    title: "AC Installation",
-    description:
-      "Professional air conditioning installation designed for reliable cooling and comfort.",
-  },
-  {
-    icon: "🛠️",
-    title: "AC Repair",
-    description:
-      "Troubleshooting and repair support for common air conditioning problems.",
-  },
-  {
-    icon: "🔥",
-    title: "Heating Services",
-    description:
-      "Heating system service to help keep your indoor space comfortable.",
-  },
-  {
-    icon: "⚙️",
-    title: "HVAC Maintenance",
-    description:
-      "Routine maintenance to help your heating and cooling system run smoothly.",
-  },
+  { icon: "❄️", title: "AC Installation", description: "Professional air conditioning installation designed for reliable cooling and comfort." },
+  { icon: "🛠️", title: "AC Repair", description: "Troubleshooting and repair support for common air conditioning problems." },
+  { icon: "🔥", title: "Heating Services", description: "Heating system service to help keep your indoor space comfortable." },
+  { icon: "⚙️", title: "HVAC Maintenance", description: "Routine maintenance to help your heating and cooling system run smoothly." }
 ];
 
 const benefits = [
-  {
-    icon: "✓",
-    title: "Professional Service",
-    description: "Careful work and attention to detail.",
-  },
-  {
-    icon: "◷",
-    title: "Clear Communication",
-    description: "Straightforward updates throughout the process.",
-  },
-  {
-    icon: "✦",
-    title: "Comfort First",
-    description: "Solutions focused on your indoor comfort.",
-  },
+  { icon: "✓", title: "Professional Service", description: "Careful work and attention to detail." },
+  { icon: "◷", title: "Clear Communication", description: "Straightforward updates throughout the process." },
+  { icon: "✦", title: "Comfort First", description: "Solutions focused on your indoor comfort." }
 ];
 
 const reviews = [
-  {
-    name: "Sample Customer",
-    text: "The service experience was smooth and communication was clear.",
-  },
-  {
-    name: "Sample Customer",
-    text: "The team explained the service process in a professional way.",
-  },
-  {
-    name: "Sample Customer",
-    text: "A clean and straightforward service experience.",
-  },
+  { name: "Sample Customer", text: "The service experience was smooth and communication was clear." },
+  { name: "Sample Customer", text: "The team explained the service process in a professional way." },
+  { name: "Sample Customer", text: "A clean and straightforward service experience." }
 ];
 
 export default function Home() {
@@ -109,6 +67,7 @@ export default function Home() {
         </nav>
       </header>
 
+      {/* HERO SECTION */}
       <section className="hero" id="home">
         <video
           className="hero-video"
@@ -120,9 +79,10 @@ export default function Home() {
           poster="https://images.unsplash.com/photo-1631545806609-4b7c6b8e4b1b?auto=format&fit=crop&w=1600&q=85"
         >
           <source
-            src="/7614406-uhd_3840_2160_30fps.mp4"
+            src="/lv_0_20261215013256.mp4"
             type="video/mp4"
           />
+          Your browser does not support video.
         </video>
 
         <div className="hero-overlay"></div>
@@ -135,25 +95,23 @@ export default function Home() {
             <br />
             For Your Home and Business
           </p>
-          <a href="#contact" className="btn">
-            REQUEST A FREE QUOTE
-          </a>
+          <a href="#contact" className="btn">REQUEST A FREE QUOTE</a>
         </div>
       </section>
 
+      {/* TRUST STRIP */}
       <section className="trust-strip">
         <div>✓ Professional Service</div>
         <div>✓ Heating &amp; Cooling</div>
         <div>✓ Comfort Focused</div>
       </section>
 
+      {/* SERVICES */}
       <section className="section services-section" id="services">
         <div className="section-heading">
           <span>WHAT WE DO</span>
           <h2>Our HVAC Services</h2>
-          <p>
-            Heating and cooling solutions designed around your comfort.
-          </p>
+          <p>Heating and cooling solutions designed around your comfort.</p>
         </div>
 
         <div className="services-grid">
@@ -168,6 +126,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ABOUT */}
       <section className="section about-section" id="about">
         <div className="about-image">
           <img
@@ -185,15 +144,14 @@ export default function Home() {
             thoughtful solutions, and dependable care.
           </p>
           <p>
-            From installation and repairs to routine maintenance, explore
-            heating and cooling services built around your needs.
+            From installation and repairs to routine maintenance,
+            explore heating and cooling services built around your needs.
           </p>
-          <a href="#contact" className="btn">
-            CONTACT OUR TEAM
-          </a>
+          <a href="#contact" className="btn">CONTACT OUR TEAM</a>
         </div>
       </section>
 
+      {/* WHY CHOOSE US */}
       <section className="section why-section">
         <div className="section-heading">
           <span>THE AIRPRO DIFFERENCE</span>
@@ -211,20 +169,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SERVICE AREA */}
       <section className="service-area">
         <div>
           <span className="eyebrow">SERVICE AREA</span>
           <h2>Keeping Your Space Comfortable</h2>
           <p>
-            Looking for heating or cooling support? Send an enquiry to
-            discuss your service needs and location.
+            Looking for heating or cooling support? Send an enquiry
+            to discuss your service needs and location.
           </p>
-          <a href="#contact" className="btn">
-            CHECK SERVICE AVAILABILITY
-          </a>
+          <a href="#contact" className="btn">CHECK SERVICE AVAILABILITY</a>
         </div>
       </section>
 
+      {/* REVIEWS */}
       <section className="section reviews-section" id="reviews">
         <div className="section-heading">
           <span>CLIENT FEEDBACK</span>
@@ -242,11 +200,12 @@ export default function Home() {
         </div>
 
         <p className="demo-note">
-          Portfolio demo: these are illustrative sample reviews, not verified
-          customer testimonials.
+          Portfolio demo: these are illustrative sample reviews,
+          not verified customer testimonials.
         </p>
       </section>
 
+      {/* CONTACT */}
       <section className="section contact-section" id="contact">
         <div className="section-heading">
           <span>GET IN TOUCH</span>
@@ -258,8 +217,8 @@ export default function Home() {
           <div className="contact-info">
             <h3>Let's Talk About Your Comfort</h3>
             <p>
-              Send your details through the form and let us know what
-              service you are looking for.
+              Send your details through the form and let us know
+              what service you are looking for.
             </p>
 
             <div className="contact-detail">
@@ -273,8 +232,8 @@ export default function Home() {
             </div>
 
             <p className="demo-note">
-              Demo contact details — replace these with the real business
-              contact information before launch.
+              Demo contact details — replace these with the real
+              business contact information before launch.
             </p>
           </div>
 
@@ -315,9 +274,7 @@ export default function Home() {
               required
             ></textarea>
 
-            <button type="submit" className="btn">
-              SEND ENQUIRY
-            </button>
+            <button type="submit" className="btn">SEND ENQUIRY</button>
 
             {submitted && (
               <p className="form-message">
@@ -328,13 +285,12 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FOOTER */}
       <footer className="footer">
         <div className="footer-main">
           <div>
             <a href="#home" className="footer-logo">AIRPRO</a>
-            <p>
-              Heating and cooling solutions for comfortable indoor spaces.
-            </p>
+            <p>Heating and cooling solutions for comfortable indoor spaces.</p>
           </div>
 
           <div>
@@ -360,4 +316,4 @@ export default function Home() {
       </footer>
     </main>
   );
-            }
+              }
